@@ -1,65 +1,135 @@
-import Image from "next/image";
+import { coffeeMenu } from "../data/coffeeData";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div style={{ padding: "30px" }}>
+
+      {/* Hero Section */}
+      <div
+        style={{
+          position: "relative",
+          marginBottom: "30px",
+        }}
+      >
+        <img
+          src="/coffee.banner.webp"
+          alt="Coffee Banner"
+          style={{
+            width: "100%",
+            height: "450px",
+            objectFit: "cover",
+            borderRadius: "10px",
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            backgroundColor: "rgba(0,0,0,0.5)",
+            padding: "30px",
+            borderRadius: "10px",
+            textAlign: "center",
+            color: "white",
+            width: "400px",
+          }}
+        >
+         <h1
+          style={{
+            fontSize: "52px",
+             marginBottom: "15px",
+             color: "#FFD700",
+             fontWeight: "bold",
+              textShadow: "3px 3px 8px black",
+          }}
+        >
+          Cool Beans☕ 
+      </h1>
+
+      <p
+         style={{
+          fontSize: "24px",
+          color: "#ffffff",
+          fontWeight: "bold",
+        }}
+      >
+    Discover the art of coffee with rich aromas,
+smooth flavors and freshly brewed perfection.
+</p>
+
+          <button
+            style={{
+              padding: "10px 20px",
+              backgroundColor: "#8B5E3C",
+              color: "white",
+              border: "none",
+              borderRadius: "5px",
+              cursor: "pointer",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            Explore Menu
+          </button>
+        </div>
+      </div>
+
+      {/* Coffee Cards */}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "20px",
+          justifyContent: "center",
+        }}
+      >
+        {coffeeMenu.map((coffee) => (
+          <div
+            key={coffee.id}
+            style={{
+              width: "280px",
+              border: "2px solid #ddd",
+              borderRadius: "10px",
+              overflow: "hidden",
+              backgroundColor: "white",
+              color: "black",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+            }}
+          >
+            <img
+              src={coffee.image}
+              alt={coffee.name}
+              style={{
+                width: "100%",
+                height: "200px",
+                objectFit: "cover",
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+            <div style={{ padding: "15px" }}>
+              <h2>{coffee.name}</h2>
+
+              <p>{coffee.category}</p>
+
+              <p>{coffee.details}</p>
+
+              <p>
+                <strong>₹{coffee.price}</strong>
+              </p>
+
+              <p
+                style={{
+                  color: "green",
+                  fontWeight: "bold",
+                }}
+              >
+                {coffee.offer}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }
